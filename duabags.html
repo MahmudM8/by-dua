@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dua Bags - BYDU'A</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-light: #EFE7DA;
+            --primary-dark: #3A2D28;
+            --secondary-light: #E1DACA;
+            --background: #F6F5EC;
+            --accent: #C1B6A4;
+            --gold: #ad877a86;
+            --gold-light: #F4E4A6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--primary-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: var(--primary-dark);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            padding: 25px 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--primary-light);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(58, 45, 40, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1;
+            letter-spacing: -0.5px;
+        }
+        
+        .tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-dark);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+        
+        .established {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.4rem;
+            font-weight: 300;
+            color: var(--primary-dark);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 35px;
+        }
+        
+        nav ul li a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+        
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--primary-dark);
+        }
+        
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .icon {
+            color: var(--primary-dark);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .icon:hover {
+            color: var(--accent);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary-dark);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background-color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .hero-logo {
+            margin-bottom: 30px;
+        }
+        
+        .hero-brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+        
+        .hero-tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--primary-dark);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        
+        .hero-established {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 300;
+            color: var(--primary-dark);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: var(--primary-dark);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 14px 35px;
+            background-color: var(--primary-dark);
+            color: var(--primary-light);
+            border: none;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--accent);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(58, 45, 40, 0.2);
+        }
+        
+        /* Craftsmanship Section */
+        .craftsmanship {
+            padding: 80px 0;
+            background-color: var(--background);
+        }
+        
+        .craftsmanship-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .craftsmanship-item {
+            text-align: center;
+            padding: 30px 15px;
+        }
+        
+        .craftsmanship-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .craftsmanship-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+        
+        /* New Arrivals Section */
+        .new-arrivals {
+            padding: 100px 0;
+            background-color: var(--secondary-light);
+            position: relative;
+        }
+        
+        .new-arrivals::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 30% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            font-weight: 300;
+        }
+        
+        .view-all {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .view-all::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -3px;
+            left: 0;
+            background-color: var(--primary-dark);
+            transition: width 0.3s ease;
+        }
+        
+        .view-all:hover::after {
+            width: 100%;
+        }
+        
+        .new-arrivals-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .arrival-card {
+            background: linear-gradient(145deg, #f8f7f2, #f0efe8);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .arrival-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        
+        .arrival-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .new-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--gold);
+            color: var(--background);
+            padding: 5px 10px;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+        
+        .add-to-cart {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            background: var(--primary-dark);
+            color: var(--background);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+        
+        .arrival-card:hover .add-to-cart {
+            opacity: 1;
+        }
+        
+        .add-to-cart:hover {
+            background: var(--gold);
+            transform: scale(1.1);
+        }
+        
+        .arrival-info {
+            padding: 20px;
+        }
+        
+        .arrival-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+        }
+        
+        .arrival-price {
+            font-weight: 500;
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+        
+        .scroll-container {
+            overflow-x: auto;
+            padding-bottom: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) var(--background);
+        }
+        
+        .scroll-container::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .scroll-container::-webkit-scrollbar-track {
+            background: var(--background);
+            border-radius: 10px;
+        }
+        
+        .scroll-container::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+        
+        .scroll-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            min-width: max-content;
+        }
+        
+        /* Best Sellers Section */
+        .best-sellers {
+            padding: 100px 0;
+            background-color: var(--background);
+        }
+        
+        .best-sellers-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .featured-seller {
+            height: 600px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .featured-seller-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 40px;
+            background: linear-gradient(transparent, rgba(58, 45, 40, 0.8));
+            color: var(--background);
+            border-radius: 0 0 10px 10px;
+        }
+        
+        .featured-seller-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--background);
+        }
+        
+        .featured-seller-content p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .sellers-scroll {
+            height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) var(--background);
+        }
+        
+        .sellers-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .sellers-scroll::-webkit-scrollbar-track {
+            background: var(--background);
+            border-radius: 10px;
+        }
+        
+        .sellers-scroll::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+        
+        .seller-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: linear-gradient(145deg, #f8f7f2, #f0efe8);
+            border-radius: 5px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .seller-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        
+        .seller-image {
+            width: 120px;
+            height: 120px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+        
+        .seller-info {
+            flex-grow: 1;
+        }
+        
+        .seller-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+        }
+        
+        .seller-price {
+            font-weight: 500;
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .seller-rating {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        
+        .seller-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .seller-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 0;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .seller-buy {
+            background-color: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+        }
+        
+        .seller-buy:hover {
+            background-color: var(--gold);
+            color: var(--background);
+        }
+        
+        .seller-details {
+            background-color: transparent;
+            color: var(--primary-dark);
+            border: 1px solid rgba(58, 45, 40, 0.3);
+        }
+        
+        .seller-details:hover {
+            background-color: rgba(58, 45, 40, 0.1);
+            border-color: rgba(58, 45, 40, 0.5);
+        }
+        
+        /* Signature Collections - Luxury Editorial Design */
+        .signature-collections {
+            padding: 120px 0;
+            background-color: var(--background);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .signature-collections::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 70%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 20%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .editorial-title {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 3.2rem;
+            position: relative;
+            color: var(--primary-dark);
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .editorial-subtitle {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: rgba(58, 45, 40, 0.7);
+            margin-bottom: 80px;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+        
+        .editorial-subtitle::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 25px auto;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        
+        .product-card {
+            background: linear-gradient(145deg, #f8f7f2, #f0efe8);
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            transition: all 0.6s ease;
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15), 0 0 30px rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+        
+        .product-card.featured {
+            grid-column: span 2;
+            height: 650px;
+        }
+        
+        .product-image-container {
+            height: 70%;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #e8e6dd, #f0efe8);
+        }
+        
+        .product-image {
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.8s ease;
+            position: relative;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 60%, rgba(58, 45, 40, 0.7));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: all 0.5s ease;
+            z-index: 2;
+        }
+        
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        
+        .product-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(246, 245, 236, 0.9);
+            color: var(--gold);
+            padding: 8px 15px;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            z-index: 3;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .product-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+        
+        .product-description {
+            color: rgba(58, 45, 40, 0.7);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            font-style: italic;
+        }
+        
+        .price {
+            font-weight: 500;
+            color: var(--gold);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: block;
+            letter-spacing: 1px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: auto;
+        }
+        
+        .buy-btn, .info-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 0;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            flex: 1;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .buy-btn {
+            background-color: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+        }
+        
+        .buy-btn:hover {
+            background-color: var(--gold);
+            color: var(--background);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .info-btn {
+            background-color: transparent;
+            color: var(--primary-dark);
+            border: 1px solid rgba(58, 45, 40, 0.3);
+        }
+        
+        .info-btn:hover {
+            background-color: rgba(58, 45, 40, 0.1);
+            border-color: rgba(58, 45, 40, 0.5);
+        }
+        
+        /* Lookbook Section */
+        .lookbook {
+            padding: 100px 0;
+            background-color: var(--background);
+        }
+        
+        .lookbook-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 300px);
+            gap: 20px;
+        }
+        
+        .lookbook-item {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .lookbook-item:nth-child(1) {
+            grid-column: 1 / 3;
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('Screenshot_20251107-135330.jpg');
+        }
+        
+        .lookbook-item:nth-child(2) {
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('Screenshot_20251107-135351.jpg');
+        }
+        
+        .lookbook-item:nth-child(3) {
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('Screenshot_20251107-135442.jpg');
+        }
+        
+        .lookbook-item:nth-child(4) {
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('Screenshot_20251107-135428.jpg');
+        }
+        
+        
+        
+        .lookbook-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: var(--background);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .lookbook-item:hover .lookbook-overlay {
+            opacity: 1;
+        }
+        
+        .lookbook-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 15px;
+            background-color: var(--background);
+            color: var(--primary-dark);
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .lookbook-btn:hover {
+            background-color: var(--primary-dark);
+            color: var(--background);
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            padding: 100px 0;
+            background-color: var(--primary-dark);
+            text-align: center;
+        }
+        
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--background);
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: rgba(246, 245, 236, 0.8);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--background);
+            border-radius: 5px 0 0 5px;
+            border: 1px solid rgba(246, 245, 236, 0.3);
+        }
+        
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--background);
+        }
+        
+        .newsletter-form button {
+            padding: 0 25px;
+            background-color: var(--background);
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: var(--accent);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            padding: 70px 0 30px;
+            border-top: 1px solid rgba(246, 245, 236, 0.1);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            color: var(--background);
+        }
+        
+        .footer-column h4::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background-color: var(--background);
+            margin-top: 10px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: rgba(246, 245, 236, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--background);
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(246, 245, 236, 0.1);
+            color: rgba(246, 245, 236, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            color: var(--background);
+            font-size: 18px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-brand-name {
+                font-size: 4.5rem;
+            }
+            
+            .craftsmanship-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .new-arrivals-grid, .scroll-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .best-sellers-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .product-card.featured {
+                grid-column: span 1;
+                height: 600px;
+            }
+            
+            .lookbook-grid {
+                grid-template-rows: repeat(2, 250px);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-brand-name {
+                font-size: 3.5rem;
+            }
+            
+            .hero-tagline {
+                font-size: 0.7rem;
+                letter-spacing: 3px;
+            }
+            
+            .hero-established {
+                font-size: 0.6rem;
+            }
+            
+            .section-title, .editorial-title {
+                font-size: 2.5rem;
+            }
+            
+            .new-arrivals-grid, .scroll-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .products {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-card.featured {
+                height: 600px;
+            }
+            
+            .lookbook-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(5, 250px);
+            }
+            
+            .lookbook-item:nth-child(1),
+            .lookbook-item:nth-child(5) {
+                grid-column: 1;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-brand-name {
+                font-size: 2.5rem;
+            }
+            
+            .hero-tagline {
+                font-size: 0.6rem;
+                letter-spacing: 2px;
+            }
+            
+            .hero-established {
+                font-size: 0.5rem;
+            }
+            
+            .craftsmanship-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title, .editorial-title {
+                font-size: 2rem;
+            }
+            
+            .new-arrivals-grid, .scroll-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 5px;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="brand-name">BYDU'A</div>
+                <div class="tagline">FOR EVERY DAY. FOR EVERY YOU</div>
+                <div class="established">ESTD 2025</div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="duabags.html" class="active">Dua Bags</a></li>
+                    <li><a href="dua-blings.html">Duablings</a></li>
+                    <li><a href="duamodesty.html">Duamodesty</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <div class="icon"><i class="fas fa-search"></i></div>
+                <div class="icon"><i class="fas fa-shopping-bag"></i></div>
+                <div class="icon"><i class="fas fa-user"></i></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-logo">
+                <div class="hero-brand-name">Dua Bags</div>
+                <div class="hero-tagline">FOR EVERY DAY. FOR EVERY YOU</div>
+                <div class="hero-established">ESTD 2025</div>
+            </div>
+            <p>Exquisite handcrafted bags that blend timeless elegance with modern functionality</p>
+            <a href="#products" class="cta-button">Shop Collection</a>
+        </div>
+    </section>
+
+    <!-- Craftsmanship Section -->
+    <section class="craftsmanship">
+        <div class="container">
+            <div class="craftsmanship-grid">
+                <div class="craftsmanship-item">
+                    <div class="craftsmanship-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h3>Handcrafted Excellence</h3>
+                </div>
+                <div class="craftsmanship-item">
+                    <div class="craftsmanship-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Sustainable Materials</h3>
+                </div>
+                <div class="craftsmanship-item">
+                    <div class="craftsmanship-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Luxury Details</h3>
+                </div>
+                <div class="craftsmanship-item">
+                    <div class="craftsmanship-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Lifetime Warranty</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals Section -->
+    <section class="new-arrivals">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">New Arrivals</h2>
+                <a href="#" class="view-all">View All Products</a>
+            </div>
+            
+            <div class="scroll-container">
+                <div class="scroll-grid">
+                    <div class="arrival-card">
+                        <div class="arrival-image" style="background-image: url('Screenshot_20251107-135456.jpg')">
+                            <span class="new-tag">New Release</span>
+                            <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div class="arrival-info">
+                            <h3>Mini Crossbody</h3>
+                            <span class="arrival-price">₦218,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="arrival-card">
+                        <div class="arrival-image" style="background-image: url('Screenshot_20251107-135958.jpg')">
+                            <span class="new-tag">New Release</span>
+                            <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div class="arrival-info">
+                            <h3>Leather Satchel</h3>
+                            <span class="arrival-price">₦318,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="arrival-card">
+                        <div class="arrival-image" style="background-image: url('Screenshot_20251107-135939.jpg')">
+                            <span class="new-tag">New Release</span>
+                            <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div class="arrival-info">
+                            <h3>Evening Clutch</h3>
+                            <span class="arrival-price">₦289,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="arrival-card">
+                        <div class="arrival-image" style="background-image: url('Screenshot_20251107-135330.jpg')">
+                            <span class="new-tag">New Release</span>
+                            <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div class="arrival-info">
+                            <h3>Heritage Tote</h3>
+                            <span class="arrival-price">₦425,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers Section -->
+    <section class="best-sellers">
+        <div class="container">
+            <h2 class="section-title">Best Sellers</h2>
+            
+            <div class="best-sellers-container">
+                <div class="featured-seller" style="background-image: url('Screenshot_20251107-140037.jpg')">
+                    <div class="featured-seller-content">
+                        <h3>Heritage Tote</h3>
+                        <p>Our most loved bag, featured in Vogue and worn by celebrities worldwide</p>
+                        <a href="#" class="cta-button">Shop Now</a>
+                    </div>
+                </div>
+                
+                <div class="sellers-scroll">
+                    <div class="seller-item">
+                        <div class="seller-image" style="background-image: url('Screenshot_20251107-135116.jpg')"></div>
+                        <div class="seller-info">
+                            <h4>Evening Clutch</h4>
+                            <span class="seller-price">₦289,000</span>
+                            <div class="seller-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="seller-actions">
+                                <a href="#" class="seller-btn seller-buy">Add to Cart</a>
+                                <a href="#" class="seller-btn seller-details">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="seller-item">
+                        <div class="seller-image" style="background-image: url('Screenshot_20251107-135027.jpg')"></div>
+                        <div class="seller-info">
+                            <h4>Mini Crossbody</h4>
+                            <span class="seller-price">₦218,000</span>
+                            <div class="seller-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <div class="seller-actions">
+                                <a href="#" class="seller-btn seller-buy">Add to Cart</a>
+                                <a href="#" class="seller-btn seller-details">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="seller-item">
+                        <div class="seller-image" style="background-image: url('Screenshot_20251107-135725.jpg')"></div>
+                        <div class="seller-info">
+                            <h4>Leather Satchel</h4>
+                            <span class="seller-price">₦318,000</span>
+                            <div class="seller-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="seller-actions">
+                                <a href="#" class="seller-btn seller-buy">Add to Cart</a>
+                                <a href="#" class="seller-btn seller-details">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="seller-item">
+                        <div class="seller-image" style="background-image: url('Screenshot_20251107-135428.jpg')"></div>
+                        <div class="seller-info">
+                            <h4>Weekend Tote</h4>
+                            <span class="seller-price">₦375,000</span>
+                            <div class="seller-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="seller-actions">
+                                <a href="#" class="seller-btn seller-buy">Add to Cart</a>
+                                <a href="#" class="seller-btn seller-details">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Collections - Luxury Editorial Design -->
+    <section class="signature-collections" id="products">
+        <div class="container">
+            <h2 class="editorial-title">Signature Collections</h2>
+            <p class="editorial-subtitle">Curated pieces that transcend fashion, embodying the soul of Dubai's luxury and Paris' timeless elegance</p>
+            
+            <div class="products">
+                <!-- Featured Product -->
+                
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <div class="product-image" style="background-image: url('1000040102.jpg')"></div>
+                        <div class="product-overlay">
+                            <h3>Evening Clutch</h3>
+                            <p class="product-description">Silk & Pearl Embellishments</p>
+                            <span class="price">₦289,000</span>
+                        </div>
+                        <div class="product-tag">Exclusive</div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Evening Clutch</h3>
+                            <p class="product-description">Luxurious silk clutch with hand-applied pearl embellishments and detachable gold chain, capturing the essence of understated luxury.</p>
+                            <span class="price">₦289,000</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="#" class="buy-btn">Add to Cart</a>
+                            <a href="#" class="info-btn">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <div class="product-image" style="background-image: url('1000040099.jpg')"></div>
+                        <div class="product-overlay">
+                            <h3>Mini Crossbody</h3>
+                            <p class="product-description">Compact Design with Gold-Tone Hardware</p>
+                            <span class="price">₦218,000</span>
+                        </div>
+                        <div class="product-tag">New</div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Mini Crossbody</h3>
+                            <p class="product-description">Compact silhouette in supple leather with gold-tone hardware and adjustable chain strap, perfect for your essentials.</p>
+                            <span class="price">₦218,000</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="#" class="buy-btn">Add to Cart</a>
+                            <a href="#" class="info-btn">View Details</a>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <div class="product-image" style="background-image: url('1000040095.jpg')"></div>
+                        <div class="product-overlay">
+                            <h3>Leather Satchel</h3>
+                            <p class="product-description">Classic Design with Modern Features</p>
+                            <span class="price">₦318,000</span>
+                        </div>
+                        <div class="product-tag">Just In</div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Leather Satchel</h3>
+                            <p class="product-description">Classic satchel design with modern organizational features, premium leather, and brass hardware for lasting beauty.</p>
+                            <span class="price">₦318,000</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="#" class="buy-btn">Add to Cart</a>
+                            <a href="#" class="info-btn">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Lookbook Section -->
+    
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Join Our Exclusive List</h2>
+            <p>Subscribe to receive updates on new collections, special offers, and styling tips.</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Dua Bags</h4>
+                    <p style="color: rgba(246,245,236,0.7); font-size: 0.9rem; line-height: 1.8;">Exquisite handcrafted bags that blend timeless elegance with modern functionality.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Collections</h4>
+                    <ul>
+                        <li><a href="#">Heritage Collection</a></li>
+                        <li><a href="#">Modern Essentials</a></li>
+                        <li><a href="#">Evening Luxe</a></li>
+                        <li><a href="#">Travel Companions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="#">Care Guide</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Authenticity</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Store Locator</a></li>
+                        <li><a href="#">Personal Shopping</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Dua Bags - BYDU'A. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.padding = '15px 0';
+                header.style.backgroundColor = 'var(--primary-light)';
+            } else {
+                header.style.padding = '25px 0';
+                header.style.backgroundColor = 'var(--primary-light)';
+            }
+        });
+
+        // Product buttons functionality
+        document.querySelectorAll('.buy-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productName = this.closest('.product-card').querySelector('h3').textContent;
+                alert(`Added ${productName} to your cart!`);
+            });
+        });
+
+        // Newsletter form submission
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing with ${email}! You'll receive our latest updates soon.`);
+            this.reset();
+        });
+
+        // Active navigation highlighting
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Add to cart functionality for new arrivals
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productName = this.closest('.arrival-card').querySelector('h3').textContent;
+                alert(`Added ${productName} to your cart!`);
+            });
+        });
+
+        // Add to cart functionality for best sellers
+        document.querySelectorAll('.seller-buy').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productName = this.closest('.seller-item').querySelector('h4').textContent;
+                alert(`Added ${productName} to your cart!`);
+            });
+        });
+    </script>
+</body>
+</html>

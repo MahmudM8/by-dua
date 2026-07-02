@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duamodesty - BYDU'A</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-light: #EFE7DA;
+            --primary-dark: #3A2D28;
+            --secondary-light: #E1DACA;
+            --background: #F6F5EC;
+            --accent: #C1B6A4;
+            --gold: #D4AF37;
+            --gold-light: #F4E4A6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--primary-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: var(--primary-dark);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            padding: 25px 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--primary-light);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(58, 45, 40, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1;
+            letter-spacing: -0.5px;
+        }
+        
+        .tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-dark);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+        
+        .established {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.4rem;
+            font-weight: 300;
+            color: var(--primary-dark);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 35px;
+        }
+        
+        nav ul li a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+        
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--primary-dark);
+        }
+        
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .icon {
+            color: var(--primary-dark);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .icon:hover {
+            color: var(--accent);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary-dark);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(239, 231, 218, 0.9), rgba(239, 231, 218, 0.8)), url('https://images.unsplash.com/photo-1585487000128-9b4c1b53d0e6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .hero-logo {
+            margin-bottom: 30px;
+        }
+        
+        .hero-brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+        
+        .hero-tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--primary-dark);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        
+        .hero-established {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 300;
+            color: var(--primary-dark);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: var(--primary-dark);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 14px 35px;
+            background-color: var(--primary-dark);
+            color: var(--primary-light);
+            border: none;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--accent);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(58, 45, 40, 0.2);
+        }
+        
+        /* Model Showcase Section */
+        .model-showcase {
+            padding: 100px 0;
+            background-color: var(--background);
+            position: relative;
+        }
+        
+        .model-showcase::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 30% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .showcase-container {
+            position: relative;
+        }
+        
+        .showcase-title {
+            text-align: center;
+            font-size: 4rem;
+            margin-bottom: 60px;
+            color: var(--primary-dark);
+            font-weight: 300;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .showcase-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .model-image {
+            height: 600px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+        }
+        
+        .model-image:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+        
+        .model-image.left {
+            background-image: url('Screenshot_20251107-134815.jpg');
+        }
+        
+        .model-image.right {
+            background-image: url('Screenshot_20251107-134828.jpg');
+        }
+        
+        .model-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 40px;
+            background: linear-gradient(transparent, rgba(58, 45, 40, 0.8));
+            color: var(--background);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+        
+        .model-image:hover .model-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .model-overlay h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--background);
+        }
+        
+        .model-overlay p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        /* Collection Scroll Section */
+        .collection-scroll {
+            padding: 100px 0;
+            background-color: var(--secondary-light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .collection-scroll::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 70%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 20%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            color: var(--primary-dark);
+            font-weight: 300;
+        }
+        
+        .view-all {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .view-all::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -3px;
+            left: 0;
+            background-color: var(--primary-dark);
+            transition: width 0.3s ease;
+        }
+        
+        .view-all:hover::after {
+            width: 100%;
+        }
+        
+        .scroll-container {
+            overflow-x: auto;
+            padding-bottom: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) var(--background);
+        }
+        
+        .scroll-container::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .scroll-container::-webkit-scrollbar-track {
+            background: var(--background);
+            border-radius: 10px;
+        }
+        
+        .scroll-container::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+        
+        .scroll-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 30px;
+            min-width: max-content;
+        }
+        
+        .collection-item {
+            background: linear-gradient(145deg, #f8f7f2, #f0efe8);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            width: 300px;
+        }
+        
+        .collection-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        
+        .collection-image {
+            height: 350px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .collection-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--gold);
+            color: var(--background);
+            padding: 5px 10px;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+        
+        .add-to-cart {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            background: var(--primary-dark);
+            color: var(--background);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+        
+        .collection-item:hover .add-to-cart {
+            opacity: 1;
+        }
+        
+        .add-to-cart:hover {
+            background: var(--gold);
+            transform: scale(1.1);
+        }
+        
+        .collection-info {
+            padding: 20px;
+        }
+        
+        .collection-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+        }
+        
+        .collection-price {
+            font-weight: 500;
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+        
+        /* Fabric Story Section */
+        .fabric-story {
+            padding: 100px 0;
+            background-color: var(--background);
+            position: relative;
+        }
+        
+        .fabric-story::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 30% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .fabric-story-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .fabric-story-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            font-weight: 300;
+        }
+        
+        .fabric-story-content p {
+            margin-bottom: 30px;
+            color: rgba(58, 45, 40, 0.8);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .fabric-samples {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .fabric-sample {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+        
+        .fabric-sample:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .fabric-sample:nth-child(1) {
+            background-image: url('https://images.unsplash.com/photo-1558769132-cb25e5b8351e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');
+        }
+        
+        .fabric-sample:nth-child(2) {
+            background-image: url('https://images.unsplash.com/photo-1520006403909-838d6b92c22e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');
+        }
+        
+        .fabric-sample:nth-child(3) {
+            background-image: url('https://images.unsplash.com/photo-1523359346063-d879354c0ea5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');
+        }
+        
+        .fabric-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(transparent, rgba(58, 45, 40, 0.8));
+            color: var(--background);
+            transform: translateY(100%);
+            transition: all 0.4s ease;
+        }
+        
+        .fabric-sample:hover .fabric-overlay {
+            transform: translateY(0);
+        }
+        
+        /* Modest Movement Section */
+        .modest-movement {
+            padding: 120px 0;
+            background-color: var(--secondary-light);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .modest-movement::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 70%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 20%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .movement-quote {
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+        
+        .movement-quote h2 {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            color: var(--primary-dark);
+            font-weight: 300;
+            line-height: 1.3;
+        }
+        
+        .quote-author {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            font-style: italic;
+        }
+        
+        .movement-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .stat-item {
+            padding: 30px 20px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--gold);
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Style Guide Section */
+        .style-guide {
+            padding: 100px 0;
+            background-color: var(--background);
+        }
+        
+        .style-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            border-bottom: 1px solid rgba(58, 45, 40, 0.1);
+        }
+        
+        .style-tab {
+            padding: 15px 30px;
+            background: none;
+            border: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: rgba(58, 45, 40, 0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .style-tab.active {
+            color: var(--primary-dark);
+        }
+        
+        .style-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--gold);
+        }
+        
+        .style-tab:hover {
+            color: var(--primary-dark);
+        }
+        
+        .style-content {
+            display: none;
+        }
+        
+        .style-content.active {
+            display: block;
+        }
+        
+        .style-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .style-item {
+            background: linear-gradient(145deg, #f8f7f2, #f0efe8);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .style-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        
+        .style-image {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.5s ease;
+        }
+        
+        .style-item:hover .style-image {
+            transform: scale(1.05);
+        }
+        
+        .style-info {
+            padding: 20px;
+        }
+        
+        .style-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+        
+        .style-info p {
+            color: rgba(58, 45, 40, 0.7);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Signature Collections - Luxury Editorial Design */
+        .signature-collections {
+            padding: 120px 0;
+            background-color: var(--background);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .signature-collections::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 70%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 20%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .editorial-title {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 3.2rem;
+            position: relative;
+            color: var(--primary-dark);
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .editorial-subtitle {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: rgba(58, 45, 40, 0.7);
+            margin-bottom: 80px;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+        
+        .editorial-subtitle::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 25px auto;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        
+        .product-card {
+            background: linear-gradient(145deg, #f8f7f2, #f0efe8);
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            transition: all 0.6s ease;
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15), 0 0 30px rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+        
+        .product-card.featured {
+            grid-column: span 2;
+            height: 650px;
+        }
+        
+        .product-image-container {
+            height: 70%;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #e8e6dd, #f0efe8);
+        }
+        
+        .product-image {
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.8s ease;
+            position: relative;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 60%, rgba(58, 45, 40, 0.7));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: all 0.5s ease;
+            z-index: 2;
+        }
+        
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        
+        .product-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(246, 245, 236, 0.9);
+            color: var(--gold);
+            padding: 8px 15px;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            z-index: 3;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .product-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+        
+        .product-description {
+            color: rgba(58, 45, 40, 0.7);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            font-style: italic;
+        }
+        
+        .price {
+            font-weight: 500;
+            color: var(--gold);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: block;
+            letter-spacing: 1px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: auto;
+        }
+        
+        .buy-btn, .info-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 0;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            flex: 1;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .buy-btn {
+            background-color: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+        }
+        
+        .buy-btn:hover {
+            background-color: var(--gold);
+            color: var(--background);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .info-btn {
+            background-color: transparent;
+            color: var(--primary-dark);
+            border: 1px solid rgba(58, 45, 40, 0.3);
+        }
+        
+        .info-btn:hover {
+            background-color: rgba(58, 45, 40, 0.1);
+            border-color: rgba(58, 45, 40, 0.5);
+        }
+        
+        /* Modesty Features */
+        .modesty-features {
+            padding: 100px 0;
+            background-color: var(--secondary-light);
+            position: relative;
+        }
+        
+        .modesty-features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 30% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 20px rgba(193, 182, 164, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+        
+        .feature-card p {
+            color: rgba(58, 45, 40, 0.8);
+        }
+        
+        /* Lookbook Section */
+        .lookbook {
+            padding: 100px 0;
+            background-color: var(--background);
+        }
+        
+        .lookbook-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 300px);
+            gap: 20px;
+        }
+        
+        .lookbook-item {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .lookbook-item:nth-child(1) {
+            grid-column: 1 / 3;
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80');
+        }
+        
+        .lookbook-item:nth-child(2) {
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');
+        }
+        
+        .lookbook-item:nth-child(3) {
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');
+        }
+        
+        .lookbook-item:nth-child(4) {
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');
+        }
+        
+        .lookbook-item:nth-child(5) {
+            grid-column: 2 / 4;
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80');
+        }
+        
+        .lookbook-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: var(--background);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .lookbook-item:hover .lookbook-overlay {
+            opacity: 1;
+        }
+        
+        .lookbook-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 15px;
+            background-color: var(--background);
+            color: var(--primary-dark);
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .lookbook-btn:hover {
+            background-color: var(--primary-dark);
+            color: var(--background);
+        }
+        
+        /* Customization Section */
+        .customization {
+            padding: 100px 0;
+            background-color: var(--primary-dark);
+            color: var(--background);
+            text-align: center;
+        }
+        
+        .customization h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--background);
+        }
+        
+        .customization p {
+            max-width: 700px;
+            margin: 0 auto 50px;
+            color: rgba(246, 245, 236, 0.8);
+            font-size: 1.1rem;
+        }
+        
+        .customization-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .step {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            color: var(--primary-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--background);
+        }
+        
+        .step p {
+            color: rgba(246, 245, 236, 0.8);
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            padding: 100px 0;
+            background-color: var(--primary-dark);
+            text-align: center;
+        }
+        
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--background);
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: rgba(246, 245, 236, 0.8);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--background);
+            border-radius: 5px 0 0 5px;
+            border: 1px solid rgba(246, 245, 236, 0.3);
+        }
+        
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--background);
+        }
+        
+        .newsletter-form button {
+            padding: 0 25px;
+            background-color: var(--background);
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: var(--accent);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            padding: 70px 0 30px;
+            border-top: 1px solid rgba(246, 245, 236, 0.1);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            color: var(--background);
+        }
+        
+        .footer-column h4::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background-color: var(--background);
+            margin-top: 10px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: rgba(246, 245, 236, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--background);
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(246, 245, 236, 0.1);
+            color: rgba(246, 245, 236, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            color: var(--background);
+            font-size: 18px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-brand-name {
+                font-size: 4.5rem;
+            }
+            
+            .showcase-images {
+                grid-template-columns: 1fr;
+            }
+            
+            .model-image {
+                height: 400px;
+            }
+            
+            .scroll-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .fabric-story-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .movement-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .style-grid, .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .product-card.featured {
+                grid-column: span 1;
+                height: 600px;
+            }
+            
+            .customization-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .lookbook-grid {
+                grid-template-rows: repeat(2, 250px);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-brand-name {
+                font-size: 3.5rem;
+            }
+            
+            .hero-tagline {
+                font-size: 0.7rem;
+                letter-spacing: 3px;
+            }
+            
+            .hero-established {
+                font-size: 0.6rem;
+            }
+            
+            .showcase-title {
+                font-size: 3rem;
+            }
+            
+            .scroll-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .fabric-samples {
+                grid-template-columns: 1fr;
+            }
+            
+            .movement-quote h2 {
+                font-size: 2.2rem;
+            }
+            
+            .editorial-title {
+                font-size: 2.5rem;
+            }
+            
+            .style-grid, .products {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-card.featured {
+                height: 600px;
+            }
+            
+            .lookbook-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(5, 250px);
+            }
+            
+            .lookbook-item:nth-child(1),
+            .lookbook-item:nth-child(5) {
+                grid-column: 1;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-brand-name {
+                font-size: 2.5rem;
+            }
+            
+            .hero-tagline {
+                font-size: 0.6rem;
+                letter-spacing: 2px;
+            }
+            
+            .hero-established {
+                font-size: 0.5rem;
+            }
+            
+            .showcase-title {
+                font-size: 2.5rem;
+            }
+            
+            .scroll-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .movement-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .editorial-title {
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 5px;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="brand-name">BYDU'A</div>
+                <div class="tagline">FOR EVERY DAY. FOR EVERY YOU</div>
+                <div class="established">ESTD 2025</div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="duabags.html">Dua Bags</a></li>
+                    <li><a href="dua-blings.html">Duablings</a></li>
+                    <li><a href="duamodesty.html" class="active">Duamodesty</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <div class="icon"><i class="fas fa-search"></i></div>
+                <div class="icon"><i class="fas fa-shopping-bag"></i></div>
+                <div class="icon"><i class="fas fa-user"></i></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-logo">
+                <div class="hero-brand-name">Duamodesty</div>
+                <div class="hero-tagline">FOR EVERY DAY. FOR EVERY YOU</div>
+                <div class="hero-established">ESTD 2025</div>
+            </div>
+            <p>Luxurious modest wear that celebrates femininity through sophisticated designs</p>
+            <a href="#collections" class="cta-button">Explore Collections</a>
+        </div>
+    </section>
+
+    <!-- Model Showcase Section -->
+    <section class="model-showcase">
+        <div class="container showcase-container">
+            <h2 class="showcase-title">Elegance in Every Stitch</h2>
+            <div class="showcase-images">
+                <div class="model-image left">
+                    <div class="model-overlay">
+                        <h3>Silk Abaya Collection</h3>
+                        <p>Flowing silhouettes with intricate embroidery details</p>
+                        <a href="#" class="cta-button">View Collection</a>
+                    </div>
+                </div>
+                <div class="model-image right">
+                    <div class="model-overlay">
+                        <h3>Linen Modest Wear</h3>
+                        <p>Breathable fabrics for everyday sophistication</p>
+                        <a href="#" class="cta-button">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Scroll Section -->
+    <section class="collection-scroll">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">New Arrivals</h2>
+                <a href="#" class="view-all">View All Collections</a>
+            </div>
+            
+            <div class="scroll-container">
+                <div class="scroll-grid">
+                    <div class="collection-item">
+                        <div class="collection-image" style="background-image: url('Screenshot_20251107-134408.jpg')">
+                            <span class="collection-tag">New</span>
+                            <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div class="collection-info">
+                            <h3>Embroidered Maxi Dress</h3>
+                            <span class="collection-price">₦289,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="collection-item">
+                        <div class="collection-image" style="background-image: url('Screenshot_20251107-134310.jpg')">
+                            <span class="collection-tag">Bestseller</span>
+                            <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div class="collection-info">
+                            <h3>Silk Kaftan Set</h3>
+                            <span class="collection-price">₦425,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="collection-item">
+                        <div class="collection-image" style="background-image: url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')">
+                            <span class="collection-tag">Limited</span>
+                            <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div class="collection-info">
+                            <h3>Linen Abaya</h3>
+                            <span class="collection-price">₦318,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="collection-item">
+                        <div class="collection-image" style="background-image: url('https://images.unsplash.com/photo-1585487000128-9b4c1b53d0e6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')">
+                            <span class="collection-tag">New</span>
+                            <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div class="collection-info">
+                            <h3>Evening Gown</h3>
+                            <span class="collection-price">₦375,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="collection-item">
+                        <div class="collection-image" style="background-image: url('https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')">
+                            <span class="collection-tag">Exclusive</span>
+                            <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div class="collection-info">
+                            <h3>Bridal Modesty Dress</h3>
+                            <span class="collection-price">₦525,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fabric Story Section -->
+    <section class="fabric-story">
+        <div class="container fabric-story-container">
+            <div class="fabric-story-content">
+                <h2>The Art of Fabric</h2>
+                <p>At Duamodesty, we believe that true luxury begins with the fabric. Each textile is carefully selected for its quality, sustainability, and ability to drape elegantly while providing comfort and modesty.</p>
+                <p>Our collections feature premium silks, breathable linens, and ethically sourced cottons that feel as beautiful as they look. Every fabric tells a story of craftsmanship and attention to detail.</p>
+                <a href="#" class="cta-button">Discover Our Materials</a>
+            </div>
+            <div class="fabric-samples">
+                <div class="fabric-sample">
+                    <div class="fabric-overlay">
+                        <h3>Silk Satin</h3>
+                        <p>Luxurious drape with a subtle sheen</p>
+                    </div>
+                </div>
+                <div class="fabric-sample">
+                    <div class="fabric-overlay">
+                        <h3>Premium Linen</h3>
+                        <p>Breathable and sustainable</p>
+                    </div>
+                </div>
+                <div class="fabric-sample">
+                    <div class="fabric-overlay">
+                        <h3>Ethical Cotton</h3>
+                        <p>Soft, durable, and eco-friendly</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modest Movement Section -->
+    <section class="modest-movement">
+        <div class="container">
+            <div class="movement-quote">
+                <h2>"Modesty is not about hiding, but about revealing your true essence with grace and intention."</h2>
+                <p class="quote-author">- Our Philosophy</p>
+            </div>
+            <div class="movement-stats">
+                <div class="stat-item">
+                    <span class="stat-number">10K+</span>
+                    <span class="stat-label">Women Empowered</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Artisans Supported</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Ethically Sourced</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">Sustainable Practices</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Style Guide Section -->
+    <section class="style-guide">
+        <div class="container">
+            <h2 class="editorial-title">Style Guide</h2>
+            <p class="editorial-subtitle">Discover how to style our pieces for different occasions and seasons</p>
+            
+            <div class="style-tabs">
+                <button class="style-tab active" data-tab="everyday">Everyday Elegance</button>
+                <button class="style-tab" data-tab="evening">Evening Sophistication</button>
+                <button class="style-tab" data-tab="special">Special Occasions</button>
+            </div>
+            
+            <div class="style-content active" id="everyday">
+                <div class="style-grid">
+                    <div class="style-item">
+                        <div class="style-image" style="background-image: url('https://images.unsplash.com/photo-1585487000128-9b4c1b53d0e6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                        <div class="style-info">
+                            <h3>Linen Abaya & Scarf</h3>
+                            <p>Perfect for daily activities with breathable fabric and modest coverage</p>
+                        </div>
+                    </div>
+                    <div class="style-item">
+                        <div class="style-image" style="background-image: url('https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                        <div class="style-info">
+                            <h3>Maxi Dress & Cardigan</h3>
+                            <p>Comfortable yet elegant for work or casual outings</p>
+                        </div>
+                    </div>
+                    <div class="style-item">
+                        <div class="style-image" style="background-image: url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                        <div class="style-info">
+                            <h3>Tunic & Wide-Leg Pants</h3>
+                            <p>Modern modest pairing for a contemporary look</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="style-content" id="evening">
+                <div class="style-grid">
+                    <div class="style-item">
+                        <div class="style-image" style="background-image: url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                        <div class="style-info">
+                            <h3>Embroidered Abaya</h3>
+                            <p>Statement piece for formal events with intricate detailing</p>
+                        </div>
+                    </div>
+                    <div class="style-item">
+                        <div class="style-image" style="background-image: url('https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                        <div class="style-info">
+                            <h3>Silk Kaftan</h3>
+                            <p>Luxurious drape for elegant evening gatherings</p>
+                        </div>
+                    </div>
+                    <div class="style-item">
+                        <div class="style-image" style="background-image: url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                        <div class="style-info">
+                            <h3>Evening Maxi with Shawl</h3>
+                            <p>Sophisticated coverage with a touch of glamour</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="style-content" id="special">
+                <div class="style-grid">
+                    <div class="style-item">
+                        <div class="style-image" style="background-image: url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                        <div class="style-info">
+                            <h3>Bridal Modesty Gown</h3>
+                            <p>Elegant coverage for your special day with luxurious fabrics</p>
+                        </div>
+                    </div>
+                    <div class="style-item">
+                        <div class="style-image" style="background-image: url('https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                        <div class="style-info">
+                            <h3>Holiday Collection</h3>
+                            <p>Festive modest wear for celebrations and gatherings</p>
+                        </div>
+                    </div>
+                    <div class="style-item">
+                        <div class="style-image" style="background-image: url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                        <div class="style-info">
+                            <h3>Custom Modest Wear</h3>
+                            <p>Tailored pieces for your unique special occasions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Collections - Luxury Editorial Design -->
+    <section class="signature-collections" id="collections">
+        <div class="container">
+            <h2 class="editorial-title">Signature Collections</h2>
+            <p class="editorial-subtitle">Curated pieces that transcend fashion, embodying the soul of Dubai's luxury and Paris' timeless elegance</p>
+            
+            <div class="products">
+                <!-- Featured Product -->
+                <div class="product-card featured">
+                    <div class="product-image-container">
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="product-overlay">
+                            <h3>Embroidered Abaya</h3>
+                            <p class="product-description">Hand-Embellished with Swarovski Stones</p>
+                            <span class="price">₦318,000</span>
+                        </div>
+                        <div class="product-tag">Runway Feature</div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Embroidered Abaya</h3>
+                            <p class="product-description">Flowing silhouette in premium silk satin, meticulously hand-embroidered with Swarovski crystals for a celestial glow. A masterpiece of modest elegance.</p>
+                            <span class="price">₦318,000</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="#" class="buy-btn">Add to Cart</a>
+                            <a href="#" class="info-btn">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="product-overlay">
+                            <h3>Silk Kaftan</h3>
+                            <p class="product-description">Luxurious Silk with Delicate Embroidery</p>
+                            <span class="price">₦425,000</span>
+                        </div>
+                        <div class="product-tag">Exclusive</div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Silk Kaftan</h3>
+                            <p class="product-description">Luxurious silk kaftan with delicate embroidery and modest cut, capturing the essence of understated luxury with its flowing silhouette.</p>
+                            <span class="price">₦425,000</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="#" class="buy-btn">Add to Cart</a>
+                            <a href="#" class="info-btn">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="product-overlay">
+                            <h3>Evening Maxi Dress</h3>
+                            <p class="product-description">Elegant Design with Sophisticated Neckline</p>
+                            <span class="price">₦289,000</span>
+                        </div>
+                        <div class="product-tag">New</div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Evening Maxi Dress</h3>
+                            <p class="product-description">Elegant maxi dress with long sleeves and sophisticated neckline, perfect for special occasions while maintaining modest elegance.</p>
+                            <span class="price">₦289,000</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="#" class="buy-btn">Add to Cart</a>
+                            <a href="#" class="info-btn">View Details</a>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="product-overlay">
+                            <h3>Linen Modest Set</h3>
+                            <p class="product-description">Breathable Linen for Everyday Wear</p>
+                            <span class="price">₦218,000</span>
+                        </div>
+                        <div class="product-tag">Just In</div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Linen Modest Set</h3>
+                            <p class="product-description">Breathable linen ensemble perfect for everyday modest wear, combining comfort with sophisticated design for the modern woman.</p>
+                            <span class="price">₦218,000</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="#" class="buy-btn">Add to Cart</a>
+                            <a href="#" class="info-btn">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Modesty Features -->
+    <section class="modesty-features">
+        <div class="container">
+            <h2 class="editorial-title">Our Modesty Philosophy</h2>
+            <p class="editorial-subtitle">Discover the meticulous attention to detail that defines every Duamodesty creation</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h3>Artisanal Craftsmanship</h3>
+                    <p>Each piece is carefully crafted with attention to detail and traditional techniques</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Premium Fabrics</h3>
+                    <p>We use only the finest sustainable fabrics for comfort and durability</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <h3>Perfect Fit</h3>
+                    <p>Designed with modest cuts that flatter every body type while maintaining elegance</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Ethical Production</h3>
+                    <p>Committed to fair labor practices and environmentally conscious manufacturing</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customization Section -->
+    <section class="customization">
+        <div class="container">
+            <h2>Custom Modest Wear</h2>
+            <p>Our bespoke service allows you to create the perfect modest piece tailored to your preferences, measurements, and style.</p>
+            
+            <div class="customization-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Consultation</h3>
+                    <p>Share your vision with our design experts and discuss fabric options, styles, and details.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Design & Measurements</h3>
+                    <p>We create a custom design based on your preferences and take precise measurements.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Crafting & Delivery</h3>
+                    <p>Our artisans handcraft your piece with meticulous attention to detail and deliver it to you.</p>
+                </div>
+            </div>
+            
+            <a href="#" class="cta-button">Begin Your Custom Journey</a>
+        </div>
+    </section>
+
+    <!-- Lookbook Section -->
+    <section class="lookbook">
+        <div class="container">
+            <h2 class="section-title">Lookbook</h2>
+            <div class="lookbook-grid">
+                <div class="lookbook-item">
+                    <div class="lookbook-overlay">
+                        <h3>Everyday Modesty</h3>
+                        <p>Comfortable yet elegant pieces for daily wear</p>
+                        <a href="#" class="lookbook-btn">View Collection</a>
+                    </div>
+                </div>
+                <div class="lookbook-item">
+                    <div class="lookbook-overlay">
+                        <h3>Evening Elegance</h3>
+                        <p>Sophisticated designs for special occasions</p>
+                        <a href="#" class="lookbook-btn">View Collection</a>
+                    </div>
+                </div>
+                <div class="lookbook-item">
+                    <div class="lookbook-overlay">
+                        <h3>Seasonal Collections</h3>
+                        <p>Fresh designs for every season</p>
+                        <a href="#" class="lookbook-btn">View Collection</a>
+                    </div>
+                </div>
+                <div class="lookbook-item">
+                    <div class="lookbook-overlay">
+                        <h3>Bridal Modesty</h3>
+                        <p>Elegant pieces for your special day</p>
+                        <a href="#" class="lookbook-btn">View Collection</a>
+                    </div>
+                </div>
+                <div class="lookbook-item">
+                    <div class="lookbook-overlay">
+                        <h3>Luxury Fabrics</h3>
+                        <p>Silk, linen and premium materials</p>
+                        <a href="#" class="lookbook-btn">View Collection</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Join Our Exclusive List</h2>
+            <p>Subscribe to receive updates on new collections, special offers, and styling tips.</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Duamodesty</h4>
+                    <p style="color: rgba(246,245,236,0.7); font-size: 0.9rem; line-height: 1.8;">Luxurious modest wear that celebrates femininity through sophisticated designs.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Collections</h4>
+                    <ul>
+                        <li><a href="#">Everyday Modesty</a></li>
+                        <li><a href="#">Evening Elegance</a></li>
+                        <li><a href="#">Special Occasions</a></li>
+                        <li><a href="#">Seasonal Collections</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Fabric Care</a></li>
+                        <li><a href="#">Style Guide</a></li>
+                        <li><a href="#">Custom Orders</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Alterations</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Duamodesty - BYDU'A. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.padding = '15px 0';
+                header.style.backgroundColor = 'var(--primary-light)';
+            } else {
+                header.style.padding = '25px 0';
+                header.style.backgroundColor = 'var(--primary-light)';
+            }
+        });
+
+        // Product buttons functionality
+        document.querySelectorAll('.buy-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productName = this.closest('.product-card').querySelector('h3').textContent;
+                alert(`Added ${productName} to your cart!`);
+            });
+        });
+
+        // Newsletter form submission
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing with ${email}! You'll receive our latest updates soon.`);
+            this.reset();
+        });
+
+        // Active navigation highlighting
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Style Guide Tabs
+        const styleTabs = document.querySelectorAll('.style-tab');
+        const styleContents = document.querySelectorAll('.style-content');
+        
+        styleTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and contents
+                styleTabs.forEach(t => t.classList.remove('active'));
+                styleContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Animate stats on scroll
+        const statNumbers = document.querySelectorAll('.stat-number');
+        
+        function animateStats() {
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                let current = 0;
+                const increment = target / 50;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    stat.textContent = Math.floor(current) + (stat.textContent.includes('+') ? '+' : '');
+                }, 30);
+            });
+        }
+
+        // Intersection Observer for stats animation
+        const statsSection = document.querySelector('.modest-movement');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateStats();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(statsSection);
+
+        // Add to cart functionality for collection items
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productName = this.closest('.collection-item').querySelector('h3').textContent;
+                alert(`Added ${productName} to your cart!`);
+            });
+        });
+    </script>
+</body>
+</html>

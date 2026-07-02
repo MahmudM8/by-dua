@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duablings - BYDU'A</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-light: #EFE7DA;
+            --primary-dark: #3A2D28;
+            --secondary-light: #E1DACA;
+            --background: #F6F5EC;
+            --accent: #C1B6A4;
+            --gold:  #ad877a86;
+            --gold-light: #F4E4A6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--primary-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: var(--primary-dark);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            padding: 25px 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--primary-light);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(58, 45, 40, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1;
+            letter-spacing: -0.5px;
+        }
+        
+        .tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-dark);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+        
+        .established {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.4rem;
+            font-weight: 300;
+            color: var(--primary-dark);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 35px;
+        }
+        
+        nav ul li a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+        
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--primary-dark);
+        }
+        
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .icon {
+            color: var(--primary-dark);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .icon:hover {
+            color: var(--accent);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary-dark);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background-color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .hero-logo {
+            margin-bottom: 30px;
+        }
+        
+        .hero-brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+        
+        .hero-tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--primary-dark);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        
+        .hero-established {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 300;
+            color: var(--primary-dark);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: var(--primary-dark);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 14px 35px;
+            background-color: var(--primary-dark);
+            color: var(--primary-light);
+            border: none;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--accent);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(58, 45, 40, 0.2);
+        }
+        
+        /* Gold for Every Event Section */
+        .gold-event {
+            padding: 100px 0;
+            background-color: var(--background);
+        }
+        
+        .gold-event-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .gold-event-content {
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .gold-event-content h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: var(--primary-dark);
+            font-weight: 300;
+            line-height: 1.2;
+        }
+        
+        .gold-event-content p {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            color: rgba(58, 45, 40, 0.8);
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .gold-event-images {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 20px;
+            height: 600px;
+        }
+        
+        .gold-event-image {
+            background-size: cover;
+            background-position: center;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gold-event-image.earrings {
+            background-image: url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+        }
+        
+        .gold-event-image.necklace {
+            background-image: url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+        }
+        
+        .gold-event-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(transparent, rgba(58, 45, 40, 0.7));
+            color: var(--background);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+        
+        .gold-event-image:hover .gold-event-overlay {
+            opacity: 1;
+        }
+        
+        /* Jewelry Categories */
+        .jewelry-categories {
+            padding: 100px 0;
+            background-color: var(--secondary-light);
+            position: relative;
+        }
+        
+        .jewelry-categories::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 30% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 20px rgba(193, 182, 164, 0.2);
+        }
+        
+        .category-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .category-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+        
+        .category-card p {
+            color: rgba(58, 45, 40, 0.8);
+        }
+        
+        /* Earrings & Necklaces Collection */
+        .earrings-necklaces {
+            padding: 100px 0;
+            background-color: var(--background);
+        }
+        
+        .collection-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .collection-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(58, 45, 40, 0.1);
+        }
+        
+        .tab-btn {
+            padding: 15px 30px;
+            background: none;
+            border: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: rgba(58, 45, 40, 0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary-dark);
+        }
+        
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--gold);
+        }
+        
+        .tab-btn:hover {
+            color: var(--primary-dark);
+        }
+        
+        .collection-content {
+            display: none;
+        }
+        
+        .collection-content.active {
+            display: block;
+        }
+        
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .collection-item {
+            background: linear-gradient(145deg, #f8f7f2, #f0efe8);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .collection-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        
+        .collection-item-image {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.5s ease;
+        }
+        
+        .collection-item:hover .collection-item-image {
+            transform: scale(1.05);
+        }
+        
+        .collection-item-info {
+            padding: 20px;
+        }
+        
+        .collection-item-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+        
+        .collection-item-info p {
+            color: rgba(58, 45, 40, 0.7);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .collection-item-price {
+            font-weight: 500;
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .collection-item-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .collection-buy-btn, .collection-info-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 0;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .collection-buy-btn {
+            background-color: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+        }
+        
+        .collection-buy-btn:hover {
+            background-color: var(--gold);
+            color: var(--background);
+        }
+        
+        .collection-info-btn {
+            background-color: transparent;
+            color: var(--primary-dark);
+            border: 1px solid rgba(58, 45, 40, 0.3);
+        }
+        
+        .collection-info-btn:hover {
+            background-color: rgba(58, 45, 40, 0.1);
+            border-color: rgba(58, 45, 40, 0.5);
+        }
+        
+        /* Signature Collections - Luxury Editorial Design */
+        .signature-collections {
+            padding: 120px 0;
+            background-color: var(--background);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .signature-collections::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 70%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 20%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .editorial-title {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 3.2rem;
+            position: relative;
+            color: var(--primary-dark);
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .editorial-subtitle {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: rgba(58, 45, 40, 0.7);
+            margin-bottom: 80px;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+        
+        .editorial-subtitle::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 25px auto;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        
+        .product-card {
+            background: linear-gradient(145deg, #f8f7f2, #f0efe8);
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            transition: all 0.6s ease;
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15), 0 0 30px rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+        
+        .product-card.featured {
+            grid-column: span 2;
+            height: 650px;
+        }
+        
+        .product-image-container {
+            height: 70%;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #e8e6dd, #f0efe8);
+        }
+        
+        .product-image {
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.8s ease;
+            position: relative;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 60%, rgba(58, 45, 40, 0.7));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: all 0.5s ease;
+            z-index: 2;
+        }
+        
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        
+        .product-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(246, 245, 236, 0.9);
+            color: var(--gold);
+            padding: 8px 15px;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            z-index: 3;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .product-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+        
+        .product-description {
+            color: rgba(58, 45, 40, 0.7);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            font-style: italic;
+        }
+        
+        .price {
+            font-weight: 500;
+            color: var(--gold);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: block;
+            letter-spacing: 1px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: auto;
+        }
+        
+        .buy-btn, .info-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 0;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            flex: 1;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .buy-btn {
+            background-color: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+        }
+        
+        .buy-btn:hover {
+            background-color: var(--gold);
+            color: var(--background);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .info-btn {
+            background-color: transparent;
+            color: var(--primary-dark);
+            border: 1px solid rgba(58, 45, 40, 0.3);
+        }
+        
+        .info-btn:hover {
+            background-color: rgba(58, 45, 40, 0.1);
+            border-color: rgba(58, 45, 40, 0.5);
+        }
+        
+        /* Lookbook Section */
+        .lookbook {
+            padding: 100px 0;
+            background-color: var(--background);
+        }
+        
+        .lookbook-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 300px);
+            gap: 20px;
+        }
+        
+        .lookbook-item {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .lookbook-item:nth-child(1) {
+            grid-column: 1 / 3;
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80');
+        }
+        
+        .lookbook-item:nth-child(2) {
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');
+        }
+        
+        .lookbook-item:nth-child(3) {
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');
+        }
+        
+        .lookbook-item:nth-child(4) {
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');
+        }
+        
+        .lookbook-item:nth-child(5) {
+            grid-column: 2 / 4;
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80');
+        }
+        
+        .lookbook-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: var(--background);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .lookbook-item:hover .lookbook-overlay {
+            opacity: 1;
+        }
+        
+        .lookbook-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 15px;
+            background-color: var(--background);
+            color: var(--primary-dark);
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .lookbook-btn:hover {
+            background-color: var(--primary-dark);
+            color: var(--background);
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            padding: 100px 0;
+            background-color: var(--primary-dark);
+            text-align: center;
+        }
+        
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--background);
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: rgba(246, 245, 236, 0.8);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--background);
+            border-radius: 5px 0 0 5px;
+            border: 1px solid rgba(246, 245, 236, 0.3);
+        }
+        
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--background);
+        }
+        
+        .newsletter-form button {
+            padding: 0 25px;
+            background-color: var(--background);
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: var(--accent);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            padding: 70px 0 30px;
+            border-top: 1px solid rgba(246, 245, 236, 0.1);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            color: var(--background);
+        }
+        
+        .footer-column h4::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background-color: var(--background);
+            margin-top: 10px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: rgba(246, 245, 236, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--background);
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(246, 245, 236, 0.1);
+            color: rgba(246, 245, 236, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            color: var(--background);
+            font-size: 18px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-brand-name {
+                font-size: 4.5rem;
+            }
+            
+            .gold-event-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .gold-event-images {
+                height: 400px;
+            }
+            
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .product-card.featured {
+                grid-column: span 1;
+                height: 600px;
+            }
+            
+            .collection-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .lookbook-grid {
+                grid-template-rows: repeat(2, 250px);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-brand-name {
+                font-size: 3.5rem;
+            }
+            
+            .hero-tagline {
+                font-size: 0.7rem;
+                letter-spacing: 3px;
+            }
+            
+            .hero-established {
+                font-size: 0.6rem;
+            }
+            
+            .gold-event-content h2 {
+                font-size: 2.5rem;
+            }
+            
+            .editorial-title {
+                font-size: 2.5rem;
+            }
+            
+            .products {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-card.featured {
+                height: 600px;
+            }
+            
+            .collection-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .lookbook-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(5, 250px);
+            }
+            
+            .lookbook-item:nth-child(1),
+            .lookbook-item:nth-child(5) {
+                grid-column: 1;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-brand-name {
+                font-size: 2.5rem;
+            }
+            
+            .hero-tagline {
+                font-size: 0.6rem;
+                letter-spacing: 2px;
+            }
+            
+            .hero-established {
+                font-size: 0.5rem;
+            }
+            
+            .gold-event-content h2 {
+                font-size: 2rem;
+            }
+            
+            .editorial-title {
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 5px;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .collection-item-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="brand-name">BYDU'A</div>
+                <div class="tagline">FOR EVERY DAY. FOR EVERY YOU</div>
+                <div class="established">ESTD 2025</div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="duabags.html">Dua Bags</a></li>
+                    <li><a href="dua-blings.html" class="active">Duablings</a></li>
+                    <li><a href="duamodesty.html">Duamodesty</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <div class="icon"><i class="fas fa-search"></i></div>
+                <div class="icon"><i class="fas fa-shopping-bag"></i></div>
+                <div class="icon"><i class="fas fa-user"></i></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-logo">
+                <div class="hero-brand-name">Duablings</div>
+                <div class="hero-tagline">FOR EVERY DAY. FOR EVERY YOU</div>
+                <div class="hero-established">ESTD 2025</div>
+            </div>
+            <p>Delicate jewelry pieces designed to accentuate your modest elegance</p>
+            <a href="#products" class="cta-button">Discover Jewelry</a>
+        </div>
+    </section>
+
+    <!-- Gold for Every Event Section -->
+    <section class="gold-event">
+        <div class="container gold-event-container">
+            <div class="gold-event-content">
+                <h2>Gold for Every Event</h2>
+                <p>From intimate gatherings to grand celebrations, our gold collection offers timeless elegance for every occasion in your life.</p>
+                <a href="#" class="cta-button">Shop Gold Collection</a>
+            </div>
+            <div class="gold-event-images">
+                <div class="gold-event-image earrings">
+                    <div class="gold-event-overlay">
+                        <h3>Gold Earrings</h3>
+                        <p>Delicate designs for everyday elegance</p>
+                    </div>
+                </div>
+                <div class="gold-event-image necklace">
+                    <div class="gold-event-overlay">
+                        <h3>Gold Necklaces</h3>
+                        <p>Statement pieces for special moments</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jewelry Categories -->
+    <section class="jewelry-categories">
+        <div class="container">
+            <h2 class="editorial-title">Jewelry Categories</h2>
+            <p class="editorial-subtitle">Discover our carefully curated collections of fine jewelry</p>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Necklaces</h3>
+                    <p>Elegant neckpieces from delicate chains to statement pieces</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <h3>Rings</h3>
+                    <p>From minimalist bands to intricate statement rings</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Earrings</h3>
+                    <p>Studs, hoops, and drops for every occasion</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h3>Bracelets</h3>
+                    <p>Delicate bangles, cuffs, and charm bracelets</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Earrings & Necklaces Collection -->
+    <section class="earrings-necklaces">
+        <div class="container">
+            <div class="collection-header">
+                <h2 class="editorial-title">Earrings & Necklaces</h2>
+                <p class="editorial-subtitle">Explore our curated collections of earrings and necklaces</p>
+            </div>
+            
+            <div class="collection-tabs">
+                <button class="tab-btn active" data-tab="earrings">Earrings</button>
+                <button class="tab-btn" data-tab="necklaces">Necklaces</button>
+            </div>
+            
+            <div class="collection-content active" id="earrings">
+                <div class="collection-grid">
+                    <div class="collection-item">
+                        <div class="collection-item-image" style="background-image: url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="collection-item-info">
+                            <h3>Gold Hoop Earrings</h3>
+                            <p>Classic 24k gold-plated hoops with intricate detailing</p>
+                            <span class="collection-item-price">₦89,000</span>
+                            <div class="collection-item-actions">
+                                <a href="#" class="collection-buy-btn">Add to Cart</a>
+                                <a href="#" class="collection-info-btn">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="collection-item">
+                        <div class="collection-item-image" style="background-image: url('https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="collection-item-info">
+                            <h3>Pearl Drop Earrings</h3>
+                            <p>Elegant freshwater pearls suspended from gold chains</p>
+                            <span class="collection-item-price">₦112,000</span>
+                            <div class="collection-item-actions">
+                                <a href="#" class="collection-buy-btn">Add to Cart</a>
+                                <a href="#" class="collection-info-btn">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="collection-item">
+                        <div class="collection-item-image" style="background-image: url('https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="collection-item-info">
+                            <h3>Diamond Stud Earrings</h3>
+                            <p>Timeless diamond studs in premium white gold setting</p>
+                            <span class="collection-item-price">₦318,000</span>
+                            <div class="collection-item-actions">
+                                <a href="#" class="collection-buy-btn">Add to Cart</a>
+                                <a href="#" class="collection-info-btn">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="collection-content" id="necklaces">
+                <div class="collection-grid">
+                    <div class="collection-item">
+                        <div class="collection-item-image" style="background-image: url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="collection-item-info">
+                            <h3>Layered Gold Necklace</h3>
+                            <p>Delicate layered chains with minimalist pendants</p>
+                            <span class="collection-item-price">₦145,000</span>
+                            <div class="collection-item-actions">
+                                <a href="#" class="collection-buy-btn">Add to Cart</a>
+                                <a href="#" class="collection-info-btn">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="collection-item">
+                        <div class="collection-item-image" style="background-image: url('https://images.unsplash.com/photo-1596944942171-8b9b370e3a0a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="collection-item-info">
+                            <h3>Pearl Statement Necklace</h3>
+                            <p>Bold freshwater pearls with gold accents</p>
+                            <span class="collection-item-price">₦289,000</span>
+                            <div class="collection-item-actions">
+                                <a href="#" class="collection-buy-btn">Add to Cart</a>
+                                <a href="#" class="collection-info-btn">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="collection-item">
+                        <div class="collection-item-image" style="background-image: url('https://images.unsplash.com/photo-1588444650700-6c7f0c89d36b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="collection-item-info">
+                            <h3>Gemstone Pendant</h3>
+                            <p>Vibrant gemstone pendant on a delicate gold chain</p>
+                            <span class="collection-item-price">₦198,000</span>
+                            <div class="collection-item-actions">
+                                <a href="#" class="collection-buy-btn">Add to Cart</a>
+                                <a href="#" class="collection-info-btn">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Collections - Luxury Editorial Design -->
+    <section class="signature-collections" id="products">
+        <div class="container">
+            <h2 class="editorial-title">Signature Collections</h2>
+            <p class="editorial-subtitle">Curated pieces that transcend fashion, embodying the soul of Dubai's luxury and Paris' timeless elegance</p>
+            
+            <div class="products">
+                <!-- Featured Product -->
+                <div class="product-card featured">
+                    <div class="product-image-container">
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="product-overlay">
+                            <h3>Pearl Elegance Set</h3>
+                            <p class="product-description">Freshwater Pearls & Diamond Accents</p>
+                            <span class="price">₦289,000</span>
+                        </div>
+                        <div class="product-tag">Runway Feature</div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Pearl Elegance Set</h3>
+                            <p class="product-description">Luminous freshwater pearls suspended from delicate diamond-set gold, capturing the essence of understated luxury. Complete with matching earrings and bracelet.</p>
+                            <span class="price">₦289,000</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="#" class="buy-btn">Add to Cart</a>
+                            <a href="#" class="info-btn">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="product-overlay">
+                            <h3>Gold Cuff Bracelet</h3>
+                            <p class="product-description">24K Gold-Plated with Intricate Filigree</p>
+                            <span class="price">₦189,000</span>
+                        </div>
+                        <div class="product-tag">Exclusive</div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Gold Cuff Bracelet</h3>
+                            <p class="product-description">Sculptural 24K gold-plated cuff with intricate filigree detailing, designed to make a statement while maintaining elegance.</p>
+                            <span class="price">₦189,000</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="#" class="buy-btn">Add to Cart</a>
+                            <a href="#" class="info-btn">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="product-overlay">
+                            <h3>Diamond Stud Earrings</h3>
+                            <p class="product-description">Premium White Gold Setting</p>
+                            <span class="price">₦318,000</span>
+                        </div>
+                        <div class="product-tag">New</div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Diamond Stud Earrings</h3>
+                            <p class="product-description">Classic diamond stud earrings in premium white gold setting, featuring ethically sourced diamonds of exceptional clarity.</p>
+                            <span class="price">₦318,000</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="#" class="buy-btn">Add to Cart</a>
+                            <a href="#" class="info-btn">View Details</a>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="product-overlay">
+                            <h3>Rose Gold Collection</h3>
+                            <p class="product-description">Delicate Gemstone Accents</p>
+                            <span class="price">₦218,000</span>
+                        </div>
+                        <div class="product-tag">Just In</div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Rose Gold Collection</h3>
+                            <p class="product-description">Elegant rose gold pieces with delicate gemstone accents, perfect for adding a touch of warmth and sophistication to any ensemble.</p>
+                            <span class="price">₦218,000</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="#" class="buy-btn">Add to Cart</a>
+                            <a href="#" class="info-btn">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Lookbook Section -->
+    
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Join Our Exclusive List</h2>
+            <p>Subscribe to receive updates on new collections, special offers, and styling tips.</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Duablings</h4>
+                    <p style="color: rgba(246,245,236,0.7); font-size: 0.9rem; line-height: 1.8;">Delicate jewelry pieces designed to accentuate your modest elegance.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Collections</h4>
+                    <ul>
+                        <li><a href="#">Pearl Collection</a></li>
+                        <li><a href="#">Gold Essentials</a></li>
+                        <li><a href="#">Bridal Jewelry</a></li>
+                        <li><a href="#">Limited Editions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="#">Jewelry Care</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Metal Guide</a></li>
+                        <li><a href="#">Gemstone Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Custom Orders</a></li>
+                        <li><a href="#">Repair Services</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Duablings - BYDU'A. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.padding = '15px 0';
+                header.style.backgroundColor = 'var(--primary-light)';
+            } else {
+                header.style.padding = '25px 0';
+                header.style.backgroundColor = 'var(--primary-light)';
+            }
+        });
+
+        // Product buttons functionality
+        document.querySelectorAll('.buy-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productName = this.closest('.product-card').querySelector('h3').textContent;
+                alert(`Added ${productName} to your cart!`);
+            });
+        });
+
+        // Newsletter form submission
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing with ${email}! You'll receive our latest updates soon.`);
+            this.reset();
+        });
+
+        // Active navigation highlighting
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Tab functionality for earrings and necklaces
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.collection-content');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Collection item buttons functionality
+        document.querySelectorAll('.collection-buy-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productName = this.closest('.collection-item').querySelector('h3').textContent;
+                alert(`Added ${productName} to your cart!`);
+            });
+        });
+    </script>
+</body>
+</html>
